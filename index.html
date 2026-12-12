@@ -595,20 +595,20 @@
     }
 
     .modal-head .avg-badge {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
     }
 
     .modal-body {
-      padding: 15px;
+      padding: 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
 
     .identity-edit {
@@ -647,8 +647,8 @@
     }
 
     .status-btn {
-      flex: 1 1 110px;
-      height: 35px;
+      flex: 1 1 100px;
+      height: 34px;
       font-size: 0.76rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -670,81 +670,147 @@
       border-color: var(--danger);
     }
 
-    .pillar-box {
+    /* Fast Score Keypad */
+    .crit-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
     }
 
-    .pillar-title {
-      margin: 0 0 10px 0;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-    }
-
-    .crit-row {
-      padding: 9px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .crit-row:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .crit-top {
+    .crit-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 8px;
+    }
+
+    .crit-title-wrap {
+      display: flex;
+      flex-direction: column;
     }
 
     .crit-name {
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .crit-tag {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .crit-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .crit-val {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--accent);
-      min-width: 52px;
-      text-align: right;
-    }
-
-    .crit-hint {
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      height: 24px;
-      cursor: pointer;
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 58px;
+      text-align: center;
     }
 
     .mini-clear {
-      height: 28px;
+      height: 26px;
       padding: 0 8px;
       font-size: 0.72rem;
+      font-weight: 700;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       cursor: pointer;
+    }
+
+    .mini-clear:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .score-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+
+    .score-btn {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s, border-color 0.1s, transform 0.06s;
+    }
+
+    .score-btn:hover {
+      border-color: rgba(229, 184, 92, 0.55);
+      background: var(--surface-3);
+    }
+
+    .score-btn:active {
+      transform: scale(0.95);
+    }
+
+    .score-btn.selected {
+      background: var(--accent);
+      color: #111520;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .half-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .half-btn {
+      flex: 1;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .half-btn:hover {
+      color: var(--text);
+      border-style: solid;
+      border-color: rgba(229, 184, 92, 0.45);
+    }
+
+    .half-btn.selected {
+      background: rgba(229, 184, 92, 0.24);
+      color: var(--accent);
+      border-style: solid;
+      border-color: var(--accent);
     }
 
     .modal-foot {
@@ -788,7 +854,7 @@
         <div class="brand-badge">MF</div>
         <div>
           <h1>Calendrier & Notation Jury</h1>
-          <p>Notes /10 • Éliminations express • Historique d'étapes</p>
+          <p>3 axes de base • Clic rapide /10 • Éliminations & Historique</p>
         </div>
       </div>
 
@@ -798,9 +864,8 @@
         <button class="btn" id="revertStageBtn" type="button" title="Revenir en arrière sur la dernière validation">Annuler étape</button>
 
         <select id="phaseSelect" title="Filtrer les critères de notation">
-          <option value="ALL">Critères : Tous</option>
-          <option value="P1">Critères : Portraits / Début</option>
-          <option value="P2">Critères : Maillot / Robes</option>
+          <option value="ALL">Critères : 3 axes + Finales</option>
+          <option value="BASE">Critères : 3 axes uniquement</option>
           <option value="TOP15">Critères : Discours Top 15</option>
           <option value="TOP5">Critères : Questions Top 5</option>
         </select>
@@ -864,7 +929,7 @@
     </aside>
   </main>
 
-  <!-- Modale de notation /10 -->
+  <!-- Modale de notation rapide /10 -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head">
@@ -890,7 +955,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "miss_france_jury_v2_2026";
+    const STORAGE_KEY = "miss_france_jury_v3_2026";
 
     const DEFAULT_REGIONS = [
       "Alsace", "Aquitaine", "Auvergne", "Bourgogne", "Bretagne",
@@ -903,74 +968,36 @@
       "Saint-Martin / Saint-Barthélemy", "Tahiti"
     ];
 
-    const CRITERIA_GROUPS = [
+    const CRITERIA = [
       {
         id: "physique",
-        title: "1. Physique & Photogénie (/10)",
-        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
-        items: [
-          {
-            id: "allure",
-            label: "Harmonie & Allure générale",
-            hint: "Proportions, maintien corporel, rendu plan large vs gros plan à l'écran."
-          },
-          {
-            id: "soin_tenue",
-            label: "Soin & Mise en valeur",
-            hint: "Coiffure, maquillage, capacité à porter une tenue imposée sans se faire écraser."
-          }
-        ]
+        label: "Physique",
+        tag: "Axe principal • Allure, proportions, photogénie & tenue",
+        phases: ["ALL", "BASE", "TOP15", "TOP5"]
       },
       {
         id: "prestance",
-        title: "2. Prestance & Technique scénique (/10)",
-        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
-        items: [
-          {
-            id: "demarche",
-            label: "Démarche & Placement",
-            hint: "Fluidité du pas, talons, arrêts face caméra, regard (sanction si air perdu ou crispé)."
-          },
-          {
-            id: "regularite",
-            label: "Gestion du stress & Régularité",
-            hint: "Constance d'énergie entre ouverture, maillot de bain et robe de soirée."
-          }
-        ]
+        label: "Prestance",
+        tag: "Axe principal • Démarche, talons, posture & régularité",
+        phases: ["ALL", "BASE", "TOP15", "TOP5"]
       },
       {
-        id: "aura",
-        title: "3. Aura & Personnalité (/10)",
-        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
-        items: [
-          {
-            id: "magnetisme",
-            label: "Magnétisme & Présence",
-            hint: "Capacité à ressortir naturellement dans un groupe de 31 sans surjouer."
-          },
-          {
-            id: "authenticite",
-            label: "Authenticité",
-            hint: "Naturel de l'attitude ; sévérité si sourire figé ou posture trop formatée."
-          }
-        ]
+        id: "personnalite",
+        label: "Personnalité",
+        tag: "Axe principal • Aura, naturel, présence & authenticité",
+        phases: ["ALL", "BASE", "TOP15", "TOP5"]
       },
       {
-        id: "phases_finales",
-        title: "4. Épreuves parlées — Top 15 & Top 5 (/10)",
-        phases: ["ALL", "TOP15", "TOP5"],
-        items: [
-          {
-            id: "eloquence_top15",
-            label: "Discours & Éloquence (Top 15)",
-            hint: "Clarté de diction, rythme, fond du propos (pénaliser récitation mécanique ou hésitations)."
-          },
-          {
-            id: "repartie_top5",
-            label: "Répartie & Stature d'ambassadrice (Top 5)",
-            hint: "Pertinence face à la question du jury, sang-froid et crédibilité sur un an."
-          }
-        ]
+        id: "eloquence_top15",
+        label: "Discours Top 15",
+        tag: "Épreuve parlée • Diction, clarté, naturel à l'oral",
+        phases: ["ALL", "TOP15"]
+      },
+      {
+        id: "repartie_top5",
+        label: "Questions Top 5",
+        tag: "Épreuve parlée • Répartie, sang-froid & stature finale",
+        phases: ["ALL", "TOP5"]
       }
     ];
 
@@ -987,9 +1014,9 @@
         lbFilter: "ALL",
         snapshotView: "LIVE",
         rightTab: "RANKING",
-        stageReached: "INIT", // INIT | TOP15 | TOP5
+        stageReached: "INIT",
         snapshots: {
-          TOP15: null, // { at, qualifiedIds, rankingSnapshot }
+          TOP15: null,
           TOP5: null
         },
         candidates: DEFAULT_REGIONS.map((region, idx) => ({
@@ -998,7 +1025,7 @@
           region,
           name: "",
           status: "ACTIVE",
-          eliminatedAtStage: null, // null | "TOP15" | "TOP5"
+          eliminatedAtStage: null,
           scores: {}
         }))
       };
@@ -1007,10 +1034,9 @@
     let state = loadState();
     let activeCandidateId = null;
 
-    // Mode sélection groupée (Top 15 ou Top 5)
     let selectionMode = {
       active: false,
-      targetStage: null, // "TOP15" | "TOP5"
+      targetStage: null,
       targetCount: 15,
       selectedIds: new Set()
     };
@@ -1138,7 +1164,6 @@
       const stage = selectionMode.targetStage;
       const picked = selectionMode.selectedIds;
 
-      // Figer l'instantané du classement juste avant d'appliquer l'élimination de cette étape
       state.snapshots[stage] = {
         timestamp: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
         qualifiedIds: Array.from(picked),
@@ -1150,7 +1175,6 @@
           c.status = stage;
           if (c.eliminatedAtStage === stage) c.eliminatedAtStage = null;
         } else {
-          // Si elle n'était pas déjà éliminée à une étape antérieure
           if (c.status !== "OUT") {
             c.status = "OUT";
             c.eliminatedAtStage = stage;
@@ -1159,13 +1183,13 @@
       });
 
       state.stageReached = stage;
-      state.phase = stage;
+      state.phase = stage === "TOP15" ? "TOP15" : "TOP5";
       state.snapshotView = stage === "TOP15" ? "SNAP_TOP15" : "SNAP_TOP5";
 
       cancelSelection();
       saveState();
       renderAll();
-      showToast(`${stage === "TOP15" ? "Top 15" : "Top 5"} validé — classement figé et éliminations appliquées`);
+      showToast(`${stage === "TOP15" ? "Top 15" : "Top 5"} validé`);
     }
 
     function revertLastStage() {
@@ -1245,8 +1269,7 @@
           const isOut = c.status === "OUT";
           const isPicked = selectionMode.active && selectionMode.selectedIds.has(c.id);
           const myRank = rankMap[c.id];
-          const isTop15InMyBook = avg !== null && myRank <= 15;
-          const surpriseElim = isOut && isTop15InMyBook;
+          const surpriseElim = isOut && avg !== null && myRank <= 15;
 
           return `
             <button
@@ -1266,7 +1289,7 @@
               <div>
                 <div class="door-status-row">
                   <span class="door-status ${st.cls}">${st.text}</span>
-                  ${surpriseElim ? `<span class="surprise-tag" title="Éliminée alors qu'elle était dans ton Top 15">Écart Top 15</span>` : ""}
+                  ${surpriseElim ? `<span class="surprise-tag">Écart Top 15</span>` : ""}
                 </div>
                 <div class="door-footer">
                   <span>${Object.keys(c.scores || {}).filter((k) => c.scores[k] != null).length} notes</span>
@@ -1325,7 +1348,7 @@
               <span class="lb-rank">${idx + 1}</span>
               <div>
                 <div class="lb-name">${escapeHtml(e.region)}</div>
-                <div class="lb-sub">Rang étape #${e.rank} • ${e.qualified ? "Retenue à cette étape" : "Non retenue"}</div>
+                <div class="lb-sub">Rang étape #${e.rank} • ${e.qualified ? "Retenue" : "Non retenue"}</div>
               </div>
               <span class="lb-score">${e.avg !== null ? e.avg.toFixed(1) : "—"}</span>
             </button>
@@ -1338,7 +1361,6 @@
         return;
       }
 
-      // Vue LIVE
       let items = [...state.candidates];
       if (state.lbFilter === "ACTIVE_ONLY") {
         items = items.filter((c) => c.status !== "OUT");
@@ -1402,7 +1424,6 @@
 
       let html = "";
 
-      // Bilan Top 15
       const snap15 = state.snapshots.TOP15;
       if (!snap15) {
         html += `
@@ -1429,14 +1450,14 @@
               ${
                 myTop15Eliminated.length
                   ? myTop15Eliminated
-                      .map((c) => `<div class="bilan-row-miss">Sorties de ton Top 15 : ${escapeHtml(c.region)} (ton rang #${rankMap[c.id]}, ${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`)
+                      .map((c) => `<div class="bilan-row-miss">Sorties de ton Top 15 : ${escapeHtml(c.region)} (rang #${rankMap[c.id]}, ${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`)
                       .join("")
                   : `<div class="bilan-row-ok">Aucune candidate de ton Top 15 éliminée à ce stade.</div>`
               }
               ${
                 officialNotInMyTop15.length
                   ? officialNotInMyTop15
-                      .map((c) => `<div style="margin-top:2px;">Repêchées hors ton Top 15 : ${escapeHtml(c.region)} (ton rang #${rankMap[c.id]})</div>`)
+                      .map((c) => `<div style="margin-top:2px;">Repêchées hors ton Top 15 : ${escapeHtml(c.region)} (rang #${rankMap[c.id]})</div>`)
                       .join("")
                   : ""
               }
@@ -1445,7 +1466,6 @@
         `;
       }
 
-      // Bilan Top 5
       const snap5 = state.snapshots.TOP5;
       if (!snap5) {
         html += `
@@ -1474,7 +1494,7 @@
                 .filter((c) => official5Set.has(c.id))
                 .map((c) => {
                   const inMine = myTop5Ids.has(c.id);
-                  return `<div class="${inMine ? "bilan-row-ok" : "bilan-row-miss"}">${escapeHtml(c.region)} — ton rang #${rankMap[c.id]} (${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`;
+                  return `<div class="${inMine ? "bilan-row-ok" : "bilan-row-miss"}">${escapeHtml(c.region)} — rang #${rankMap[c.id]} (${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`;
                 })
                 .join("")}
             </div>
@@ -1505,6 +1525,29 @@
       renderBilan();
     }
 
+    function buildScoreButtons(critId, currentVal) {
+      const ints = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const intButtons = ints
+        .map((n) => {
+          const isSel = currentVal === n;
+          return `<button type="button" class="score-btn ${isSel ? "selected" : ""}" data-crit="${critId}" data-score="${n}">${n}</button>`;
+        })
+        .join("");
+
+      const halves = [5.5, 6.5, 7.5, 8.5, 9.5];
+      const halfButtons = halves
+        .map((h) => {
+          const isSel = currentVal === h;
+          return `<button type="button" class="half-btn ${isSel ? "selected" : ""}" data-crit="${critId}" data-score="${h}">${h.toString().replace(".", ",")}</button>`;
+        })
+        .join("");
+
+      return `
+        <div class="score-grid">${intButtons}</div>
+        <div class="half-row">${halfButtons}</div>
+      `;
+    }
+
     function openModal(id) {
       const c = state.candidates.find((item) => item.id === id);
       if (!c) return;
@@ -1518,44 +1561,27 @@
       const avg = computeAverage(c);
       document.getElementById("modalAvg").textContent = avg !== null ? `${avg.toFixed(1)} / 10` : "— / 10";
 
-      const visibleGroups = CRITERIA_GROUPS.filter((g) => g.phases.includes(state.phase));
+      const visibleCriteria = CRITERIA.filter((item) => item.phases.includes(state.phase));
 
-      const groupsHtml = visibleGroups
-        .map((group) => {
-          const rows = group.items
-            .map((item) => {
-              const rawVal = c.scores[item.id];
-              const hasVal = typeof rawVal === "number" && !Number.isNaN(rawVal);
-              const displayVal = hasVal ? rawVal.toFixed(1) : "—";
-              const sliderVal = hasVal ? rawVal : 5;
-              return `
-                <div class="crit-row">
-                  <div class="crit-top">
-                    <span class="crit-name">${escapeHtml(item.label)}</span>
-                    <span class="crit-val" id="val_${item.id}">${displayVal} / 10</span>
-                  </div>
-                  <div class="crit-hint">${escapeHtml(item.hint)}</div>
-                  <div class="slider-wrap">
-                    <input
-                      type="range"
-                      min="0"
-                      max="10"
-                      step="0.5"
-                      value="${sliderVal}"
-                      data-crit="${item.id}"
-                      aria-label="${escapeHtml(item.label)}"
-                    />
-                    <button type="button" class="mini-clear" data-clear="${item.id}" title="Effacer cette note">Effacer</button>
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
+      const cardsHtml = visibleCriteria
+        .map((item) => {
+          const rawVal = c.scores[item.id];
+          const hasVal = typeof rawVal === "number" && !Number.isNaN(rawVal);
+          const displayVal = hasVal ? rawVal.toFixed(1).replace(".", ",") : "—";
 
           return `
-            <div class="pillar-box">
-              <h3 class="pillar-title">${escapeHtml(group.title)}</h3>
-              ${rows}
+            <div class="crit-card">
+              <div class="crit-header">
+                <div class="crit-title-wrap">
+                  <span class="crit-name">${escapeHtml(item.label)}</span>
+                  <span class="crit-tag">${escapeHtml(item.tag)}</span>
+                </div>
+                <div class="crit-right">
+                  <span class="crit-val" id="val_${item.id}">${displayVal} / 10</span>
+                  <button type="button" class="mini-clear" data-clear="${item.id}" title="Effacer cette note">×</button>
+                </div>
+              </div>
+              ${buildScoreButtons(item.id, hasVal ? rawVal : null)}
             </div>
           `;
         })
@@ -1586,7 +1612,7 @@
           </div>
         </div>
 
-        ${groupsHtml}
+        ${cardsHtml}
       `;
 
       bindModalEvents(c);
@@ -1617,16 +1643,14 @@
         });
       });
 
-      document.querySelectorAll('input[type="range"][data-crit]').forEach((slider) => {
-        const critId = slider.dataset.crit;
-        slider.addEventListener("input", (e) => {
-          const num = parseFloat(e.target.value);
+      document.querySelectorAll("[data-crit][data-score]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const critId = btn.dataset.crit;
+          const num = parseFloat(btn.dataset.score);
           c.scores[critId] = num;
-          document.getElementById(`val_${critId}`).textContent = `${num.toFixed(1)} / 10`;
-          const newAvg = computeAverage(c);
-          document.getElementById("modalAvg").textContent = newAvg !== null ? `${newAvg.toFixed(1)} / 10` : "— / 10";
           saveState();
           renderAll();
+          openModal(c.id);
         });
       });
 
@@ -1666,7 +1690,6 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    // Listeners
     document.getElementById("startTop15Btn").addEventListener("click", () => startSelection("TOP15", 15));
     document.getElementById("startTop5Btn").addEventListener("click", () => startSelection("TOP5", 5));
     document.getElementById("cancelSelectionBtn").addEventListener("click", cancelSelection);
