@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Miss France — Calendrier & Notation Live</title>
+  <title>Miss France — Calendrier, Éliminations & Classements</title>
   <style>
     :root {
       --bg: #0c0f17;
@@ -37,19 +37,18 @@
       line-height: 1.4;
     }
 
-    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
       backdrop-filter: blur(14px);
-      background: rgba(12, 15, 23, 0.88);
+      background: rgba(12, 15, 23, 0.9);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -79,14 +78,13 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
     .brand p {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -94,21 +92,21 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    select, button, input[type="text"], textarea {
+    select, button, input[type="text"] {
       font-family: inherit;
       color: var(--text);
     }
 
     select, .btn {
-      height: 38px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -116,11 +114,6 @@
       justify-content: center;
       gap: 6px;
       transition: background 0.15s, border-color 0.15s, transform 0.08s;
-    }
-
-    select:focus, button:focus-visible, input:focus, textarea:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
     }
 
     .btn:hover, select:hover {
@@ -142,34 +135,55 @@
       background: #efc672;
     }
 
+    .btn-info {
+      background: rgba(92, 164, 255, 0.16);
+      border-color: rgba(92, 164, 255, 0.42);
+      color: #a9ceff;
+    }
+
     .btn-danger-soft {
       background: rgba(239, 83, 102, 0.14);
       border-color: rgba(239, 83, 102, 0.35);
       color: #ff9aa7;
     }
 
-    .btn-danger-soft:hover {
-      background: rgba(239, 83, 102, 0.24);
+    /* Selection Banner */
+    .selection-banner {
+      max-width: 1480px;
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(229, 184, 92, 0.18), rgba(92, 164, 255, 0.14));
+      border: 1px solid rgba(229, 184, 92, 0.55);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .btn-success-soft {
-      background: rgba(52, 199, 133, 0.14);
-      border-color: rgba(52, 199, 133, 0.35);
-      color: #7ee8b8;
+    .selection-banner.active {
+      display: flex;
+    }
+
+    .selection-counter {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
     }
 
     /* Main Layout */
     .main {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1060px) {
       .main {
         grid-template-columns: 1fr;
       }
@@ -200,8 +214,8 @@
     .stats-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 6px;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
@@ -222,7 +236,7 @@
     /* Advent Calendar Grid */
     .advent-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
       gap: 10px;
     }
 
@@ -238,20 +252,19 @@
       background: linear-gradient(165deg, var(--surface-2), #151b2a);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 11px;
+      padding: 10px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 108px;
+      min-height: 112px;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .door-card:hover {
       transform: translateY(-2px);
       border-color: rgba(229, 184, 92, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .door-card.rated {
@@ -259,16 +272,32 @@
     }
 
     .door-card.eliminated {
-      opacity: 0.48;
+      opacity: 0.46;
       background: #10141e;
       border-style: dashed;
+    }
+
+    .selecting-mode .door-card {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .selecting-mode .door-card.picked {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--success);
+      background: linear-gradient(165deg, rgba(52, 199, 133, 0.18), #142224);
+      box-shadow: 0 0 0 1px var(--success);
+    }
+
+    .selecting-mode .door-card:not(.picked) {
+      opacity: 0.52;
     }
 
     .door-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       margin-bottom: 6px;
     }
 
@@ -281,8 +310,32 @@
       border-radius: 6px;
     }
 
+    .door-rank {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .door-region {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .door-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
     .door-status {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 6px;
@@ -309,13 +362,13 @@
       color: #ff9aa7;
     }
 
-    .door-region {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 8px;
-      word-break: break-word;
+    .surprise-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(239, 83, 102, 0.22);
+      color: #ffb3bd;
     }
 
     .door-footer {
@@ -324,12 +377,12 @@
       justify-content: space-between;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       padding-top: 6px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
     .door-score {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -337,10 +390,48 @@
     .door-score.empty {
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    /* Leaderboard */
+    /* Right Panel Tabs & Lists */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .snapshot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .snapshot-bar select {
+      flex: 1;
+      height: 34px;
+      font-size: 0.78rem;
+    }
+
     .lb-filters {
       display: flex;
       gap: 6px;
@@ -353,8 +444,8 @@
       background: var(--surface-2);
       color: var(--muted);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
+      padding: 4px 10px;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -369,14 +460,14 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 72dvh;
+      max-height: 68dvh;
       overflow-y: auto;
       padding-right: 2px;
     }
 
     .lb-item {
       display: grid;
-      grid-template-columns: 26px minmax(0, 1fr) auto;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
       align-items: center;
       gap: 8px;
       padding: 8px 10px;
@@ -393,11 +484,11 @@
     }
 
     .lb-item.eliminated {
-      opacity: 0.5;
+      opacity: 0.52;
     }
 
     .lb-rank {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
       text-align: center;
@@ -408,7 +499,7 @@
     .lb-item:nth-child(3) .lb-rank { color: #d98a52; }
 
     .lb-name {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -426,6 +517,37 @@
       color: var(--accent);
       white-space: nowrap;
     }
+
+    .bilan-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .bilan-card h3 {
+      margin: 0 0 6px 0;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+
+    .bilan-metric {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .bilan-list {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bilan-row-ok { color: #7ee8b8; }
+    .bilan-row-miss { color: #ff9aa7; }
 
     /* Modal */
     .modal-backdrop {
@@ -458,7 +580,7 @@
     }
 
     .modal-head {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -469,7 +591,7 @@
 
     .modal-head h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .modal-head .avg-badge {
@@ -482,11 +604,11 @@
     }
 
     .modal-body {
-      padding: 16px;
+      padding: 15px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .identity-edit {
@@ -509,18 +631,13 @@
       font-weight: 600;
     }
 
-    input[type="text"], textarea {
+    input[type="text"] {
       width: 100%;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 0.86rem;
-    }
-
-    textarea {
-      min-height: 64px;
-      resize: vertical;
+      font-size: 0.85rem;
     }
 
     .status-bar {
@@ -530,9 +647,9 @@
     }
 
     .status-btn {
-      flex: 1 1 120px;
-      height: 36px;
-      font-size: 0.78rem;
+      flex: 1 1 110px;
+      height: 35px;
+      font-size: 0.76rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -562,7 +679,7 @@
 
     .pillar-title {
       margin: 0 0 10px 0;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -584,7 +701,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .crit-name {
@@ -596,12 +713,12 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--accent);
-      min-width: 44px;
+      min-width: 52px;
       text-align: right;
     }
 
     .crit-hint {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-bottom: 7px;
     }
@@ -631,7 +748,7 @@
     }
 
     .modal-foot {
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-top: 1px solid var(--border);
       background: var(--surface-2);
       display: flex;
@@ -671,59 +788,89 @@
         <div class="brand-badge">MF</div>
         <div>
           <h1>Calendrier & Notation Jury</h1>
-          <p>Sauvegarde auto active • Barème critique /10</p>
+          <p>Notes /10 • Éliminations express • Historique d'étapes</p>
         </div>
       </div>
 
       <div class="controls-row">
-        <select id="phaseSelect" title="Étape de la soirée">
-          <option value="ALL">Phase : Soirée complète (tous critères)</option>
-          <option value="P1">Phase 1 : Portraits & Premiers passages</option>
-          <option value="P2">Phase 2 : Tableaux Maillot / Robes</option>
-          <option value="TOP15">Phase 3 : Discours Top 15</option>
-          <option value="TOP5">Phase 4 : Questions & Final Top 5</option>
+        <button class="btn btn-info" id="startTop15Btn" type="button">Sélectionner Top 15</button>
+        <button class="btn btn-info" id="startTop5Btn" type="button">Sélectionner Top 5</button>
+        <button class="btn" id="revertStageBtn" type="button" title="Revenir en arrière sur la dernière validation">Annuler étape</button>
+
+        <select id="phaseSelect" title="Filtrer les critères de notation">
+          <option value="ALL">Critères : Tous</option>
+          <option value="P1">Critères : Portraits / Début</option>
+          <option value="P2">Critères : Maillot / Robes</option>
+          <option value="TOP15">Critères : Discours Top 15</option>
+          <option value="TOP5">Critères : Questions Top 5</option>
         </select>
 
-        <button class="btn" id="exportBtn" type="button">Exporter JSON</button>
-        <button class="btn" id="importBtn" type="button">Importer</button>
+        <button class="btn" id="exportBtn" type="button">Export JSON</button>
+        <button class="btn" id="importBtn" type="button">Import</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden />
-        <button class="btn btn-danger-soft" id="resetBtn" type="button">Réinitialiser</button>
+        <button class="btn btn-danger-soft" id="resetBtn" type="button">Reset</button>
       </div>
     </div>
   </header>
 
-  <main class="main">
+  <div class="selection-banner" id="selectionBanner">
+    <div>
+      <div class="selection-counter" id="selectionTitle">Mode sélection : 0 / 15 retenues</div>
+      <div style="font-size:0.78rem;color:var(--muted);">Clique sur les cases des candidates qualifiées, puis valide. Les autres passeront automatiquement en Éliminées.</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" id="cancelSelectionBtn" type="button">Annuler</button>
+      <button class="btn btn-accent" id="confirmSelectionBtn" type="button">Valider la sélection</button>
+    </div>
+  </div>
+
+  <main class="main" id="mainContainer">
     <section class="panel">
       <div class="panel-header">
-        <h2 class="panel-title">Cases des candidates (31)</h2>
+        <h2 class="panel-title" id="gridHeading">Cases des candidates (31)</h2>
         <div class="stats-strip" id="statsStrip"></div>
       </div>
       <div class="advent-grid" id="adventGrid"></div>
     </section>
 
     <aside class="panel">
-      <div class="panel-header">
-        <h2 class="panel-title">Classement personnel</h2>
-        <span style="font-size:0.75rem;color:var(--muted);">Moyenne /10</span>
+      <div class="main-tabs">
+        <button class="tab-btn active" data-tab="RANKING" type="button">Classements</button>
+        <button class="tab-btn" data-tab="BILAN" type="button">Écarts & Étapes</button>
       </div>
 
-      <div class="lb-filters" id="lbFilters">
-        <button class="chip active" data-filter="ALL" type="button">Toutes (31)</button>
-        <button class="chip" data-filter="ACTIVE_ONLY" type="button">En lice</button>
-        <button class="chip" data-filter="TOP5" type="button">Top 5</button>
+      <div id="rankingTab">
+        <div class="snapshot-bar">
+          <select id="snapshotSelect" title="Choisir quel instantané de classement afficher">
+            <option value="LIVE">Classement actuel (Live)</option>
+            <option value="SNAP_TOP15">Classement figé au Top 15</option>
+            <option value="SNAP_TOP5">Classement figé au Top 5</option>
+          </select>
+        </div>
+
+        <div class="lb-filters" id="lbFilters">
+          <button class="chip active" data-filter="ALL" type="button">Toutes</button>
+          <button class="chip" data-filter="ACTIVE_ONLY" type="button">En lice</button>
+          <button class="chip" data-filter="TOP15" type="button">Top 15</button>
+          <button class="chip" data-filter="TOP5" type="button">Top 5</button>
+        </div>
+
+        <div class="lb-list" id="lbList"></div>
       </div>
 
-      <div class="lb-list" id="lbList"></div>
+      <div id="bilanTab" style="display:none;">
+        <div id="bilanContent"></div>
+      </div>
     </aside>
   </main>
 
-  <!-- Modale de notation -->
+  <!-- Modale de notation /10 -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head">
         <div>
           <h2 id="modalTitle">Candidate</h2>
-          <div id="modalSubtitle" style="font-size:0.78rem;color:var(--muted);"></div>
+          <div id="modalSubtitle" style="font-size:0.76rem;color:var(--muted);"></div>
         </div>
         <div class="avg-badge" id="modalAvg">— / 10</div>
       </div>
@@ -734,7 +881,7 @@
         <button class="btn" id="prevCandBtn" type="button">← Préc.</button>
         <div style="display:flex;gap:8px;">
           <button class="btn" id="nextCandBtn" type="button">Suiv. →</button>
-          <button class="btn btn-accent" id="closeModalBtn" type="button">Valider</button>
+          <button class="btn btn-accent" id="closeModalBtn" type="button">OK</button>
         </div>
       </div>
     </div>
@@ -743,7 +890,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "miss_france_jury_v1_2026";
+    const STORAGE_KEY = "miss_france_jury_v2_2026";
 
     const DEFAULT_REGIONS = [
       "Alsace", "Aquitaine", "Auvergne", "Bourgogne", "Bretagne",
@@ -759,7 +906,7 @@
     const CRITERIA_GROUPS = [
       {
         id: "physique",
-        title: "1. Physique & Photogénie (Caméra / Podium)",
+        title: "1. Physique & Photogénie (/10)",
         phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
         items: [
           {
@@ -776,7 +923,7 @@
       },
       {
         id: "prestance",
-        title: "2. Prestance & Technique scénique",
+        title: "2. Prestance & Technique scénique (/10)",
         phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
         items: [
           {
@@ -793,7 +940,7 @@
       },
       {
         id: "aura",
-        title: "3. Aura & Personnalité",
+        title: "3. Aura & Personnalité (/10)",
         phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
         items: [
           {
@@ -810,7 +957,7 @@
       },
       {
         id: "phases_finales",
-        title: "4. Épreuves parlées (Top 15 & Top 5)",
+        title: "4. Épreuves parlées — Top 15 & Top 5 (/10)",
         phases: ["ALL", "TOP15", "TOP5"],
         items: [
           {
@@ -838,13 +985,20 @@
       return {
         phase: "ALL",
         lbFilter: "ALL",
+        snapshotView: "LIVE",
+        rightTab: "RANKING",
+        stageReached: "INIT", // INIT | TOP15 | TOP5
+        snapshots: {
+          TOP15: null, // { at, qualifiedIds, rankingSnapshot }
+          TOP5: null
+        },
         candidates: DEFAULT_REGIONS.map((region, idx) => ({
           id: idx + 1,
           number: idx + 1,
           region,
           name: "",
           status: "ACTIVE",
-          notes: "",
+          eliminatedAtStage: null, // null | "TOP15" | "TOP5"
           scores: {}
         }))
       };
@@ -852,6 +1006,14 @@
 
     let state = loadState();
     let activeCandidateId = null;
+
+    // Mode sélection groupée (Top 15 ou Top 5)
+    let selectionMode = {
+      active: false,
+      targetStage: null, // "TOP15" | "TOP5"
+      targetCount: 15,
+      selectedIds: new Set()
+    };
 
     function loadState() {
       try {
@@ -864,7 +1026,15 @@
         return {
           phase: parsed.phase || "ALL",
           lbFilter: parsed.lbFilter || "ALL",
-          candidates: parsed.candidates
+          snapshotView: parsed.snapshotView || "LIVE",
+          rightTab: parsed.rightTab || "RANKING",
+          stageReached: parsed.stageReached || "INIT",
+          snapshots: parsed.snapshots || { TOP15: null, TOP5: null },
+          candidates: parsed.candidates.map((c) => ({
+            ...c,
+            eliminatedAtStage: c.eliminatedAtStage || null,
+            scores: c.scores || {}
+          }))
         };
       } catch (e) {
         return createInitialState();
@@ -875,7 +1045,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast("Avertissement : stockage local plein ou indisponible");
+        showToast("Stockage local indisponible");
       }
     }
 
@@ -888,12 +1058,162 @@
       return Math.round((sum / vals.length) * 10) / 10;
     }
 
+    function computeLiveRanks() {
+      const sorted = [...state.candidates].sort((a, b) => {
+        const avgA = computeAverage(a);
+        const avgB = computeAverage(b);
+        if (avgA === null && avgB === null) return a.number - b.number;
+        if (avgA === null) return 1;
+        if (avgB === null) return -1;
+        if (avgB !== avgA) return avgB - avgA;
+        return a.number - b.number;
+      });
+      const rankMap = {};
+      sorted.forEach((c, i) => {
+        rankMap[c.id] = i + 1;
+      });
+      return rankMap;
+    }
+
+    function buildSnapshotData(qualifiedIdsSet) {
+      const rankMap = computeLiveRanks();
+      return state.candidates.map((c) => ({
+        id: c.id,
+        number: c.number,
+        region: c.region,
+        name: c.name,
+        avg: computeAverage(c),
+        rank: rankMap[c.id],
+        qualified: qualifiedIdsSet.has(c.id),
+        statusAfter: c.status
+      }));
+    }
+
+    function startSelection(stage, count) {
+      if (stage === "TOP5" && state.stageReached === "INIT") {
+        if (!confirm("Tu n'as pas encore validé le Top 15. Passer directement au Top 5 ?")) return;
+      }
+      const preselected = new Set();
+      state.candidates.forEach((c) => {
+        if (stage === "TOP15" && c.status !== "OUT") preselected.add(c.id);
+        if (stage === "TOP5" && (c.status === "TOP15" || c.status === "TOP5" || c.status === "ACTIVE")) {
+          preselected.add(c.id);
+        }
+      });
+
+      selectionMode = {
+        active: true,
+        targetStage: stage,
+        targetCount: count,
+        selectedIds: preselected
+      };
+      updateSelectionBanner();
+      renderAll();
+    }
+
+    function cancelSelection() {
+      selectionMode = {
+        active: false,
+        targetStage: null,
+        targetCount: 15,
+        selectedIds: new Set()
+      };
+      updateSelectionBanner();
+      renderAll();
+    }
+
+    function updateSelectionBanner() {
+      const banner = document.getElementById("selectionBanner");
+      if (!selectionMode.active) {
+        banner.classList.remove("active");
+        return;
+      }
+      banner.classList.add("active");
+      const label = selectionMode.targetStage === "TOP15" ? "Top 15" : "Top 5";
+      document.getElementById("selectionTitle").textContent =
+        `Sélection ${label} : ${selectionMode.selectedIds.size} / ${selectionMode.targetCount} retenues`;
+    }
+
+    function confirmSelection() {
+      const stage = selectionMode.targetStage;
+      const picked = selectionMode.selectedIds;
+
+      // Figer l'instantané du classement juste avant d'appliquer l'élimination de cette étape
+      state.snapshots[stage] = {
+        timestamp: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        qualifiedIds: Array.from(picked),
+        entries: buildSnapshotData(picked)
+      };
+
+      state.candidates.forEach((c) => {
+        if (picked.has(c.id)) {
+          c.status = stage;
+          if (c.eliminatedAtStage === stage) c.eliminatedAtStage = null;
+        } else {
+          // Si elle n'était pas déjà éliminée à une étape antérieure
+          if (c.status !== "OUT") {
+            c.status = "OUT";
+            c.eliminatedAtStage = stage;
+          }
+        }
+      });
+
+      state.stageReached = stage;
+      state.phase = stage;
+      state.snapshotView = stage === "TOP15" ? "SNAP_TOP15" : "SNAP_TOP5";
+
+      cancelSelection();
+      saveState();
+      renderAll();
+      showToast(`${stage === "TOP15" ? "Top 15" : "Top 5"} validé — classement figé et éliminations appliquées`);
+    }
+
+    function revertLastStage() {
+      if (state.stageReached === "INIT") {
+        showToast("Aucune étape validée à annuler");
+        return;
+      }
+      if (!confirm("Annuler la dernière étape validée et remettre les candidates concernées en lice ?")) return;
+
+      const stageToRevert = state.stageReached;
+      state.snapshots[stageToRevert] = null;
+
+      if (stageToRevert === "TOP5") {
+        const hadTop15 = Boolean(state.snapshots.TOP15);
+        state.candidates.forEach((c) => {
+          if (c.eliminatedAtStage === "TOP5") {
+            c.status = hadTop15 ? "TOP15" : "ACTIVE";
+            c.eliminatedAtStage = null;
+          } else if (c.status === "TOP5") {
+            c.status = hadTop15 ? "TOP15" : "ACTIVE";
+          }
+        });
+        state.stageReached = hadTop15 ? "TOP15" : "INIT";
+        state.phase = hadTop15 ? "TOP15" : "ALL";
+        state.snapshotView = hadTop15 ? "SNAP_TOP15" : "LIVE";
+      } else if (stageToRevert === "TOP15") {
+        state.candidates.forEach((c) => {
+          if (c.eliminatedAtStage === "TOP15" || c.status === "TOP15" || c.status === "OUT") {
+            c.status = "ACTIVE";
+            c.eliminatedAtStage = null;
+          }
+        });
+        state.stageReached = "INIT";
+        state.phase = "ALL";
+        state.snapshotView = "LIVE";
+      }
+
+      saveState();
+      renderAll();
+      showToast("Dernière étape annulée");
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     function renderStats() {
@@ -911,28 +1231,47 @@
 
     function renderGrid() {
       const grid = document.getElementById("adventGrid");
+      grid.classList.toggle("selecting-mode", selectionMode.active);
+      document.getElementById("gridHeading").textContent = selectionMode.active
+        ? `Sélection ${selectionMode.targetStage === "TOP15" ? "Top 15" : "Top 5"} — clique sur les qualifiées`
+        : `Cases des candidates (${state.candidates.length})`;
+
+      const rankMap = computeLiveRanks();
+
       grid.innerHTML = state.candidates
         .map((c) => {
           const avg = computeAverage(c);
           const st = STATUS_LABELS[c.status] || STATUS_LABELS.ACTIVE;
           const isOut = c.status === "OUT";
+          const isPicked = selectionMode.active && selectionMode.selectedIds.has(c.id);
+          const myRank = rankMap[c.id];
+          const isTop15InMyBook = avg !== null && myRank <= 15;
+          const surpriseElim = isOut && isTop15InMyBook;
+
           return `
             <button
               type="button"
-              class="door-card ${avg !== null ? "rated" : ""} ${isOut ? "eliminated" : ""}"
+              class="door-card ${avg !== null ? "rated" : ""} ${isOut ? "eliminated" : ""} ${isPicked ? "picked" : ""}"
               data-id="${c.id}"
             >
               <div>
                 <div class="door-top">
                   <span class="door-num">#${String(c.number).padStart(2, "0")}</span>
-                  <span class="door-status ${st.cls}">${st.text}</span>
+                  <span class="door-rank">${avg !== null ? `Rang #${myRank}` : ""}</span>
                 </div>
                 <div class="door-region">${escapeHtml(c.region)}</div>
-                ${c.name ? `<div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">${escapeHtml(c.name)}</div>` : ""}
+                ${c.name ? `<div style="font-size:0.72rem;color:var(--muted);margin-bottom:4px;">${escapeHtml(c.name)}</div>` : ""}
               </div>
-              <div class="door-footer">
-                <span>${Object.keys(c.scores || {}).filter((k) => c.scores[k] != null).length} crit.</span>
-                <span class="door-score ${avg === null ? "empty" : ""}">${avg !== null ? `${avg.toFixed(1)}/10` : "—"}</span>
+
+              <div>
+                <div class="door-status-row">
+                  <span class="door-status ${st.cls}">${st.text}</span>
+                  ${surpriseElim ? `<span class="surprise-tag" title="Éliminée alors qu'elle était dans ton Top 15">Écart Top 15</span>` : ""}
+                </div>
+                <div class="door-footer">
+                  <span>${Object.keys(c.scores || {}).filter((k) => c.scores[k] != null).length} notes</span>
+                  <span class="door-score ${avg === null ? "empty" : ""}">${avg !== null ? `${avg.toFixed(1)}/10` : "—"}</span>
+                </div>
               </div>
             </button>
           `;
@@ -940,16 +1279,71 @@
         .join("");
 
       grid.querySelectorAll(".door-card").forEach((btn) => {
-        btn.addEventListener("click", () => openModal(Number(btn.dataset.id)));
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          if (selectionMode.active) {
+            if (selectionMode.selectedIds.has(id)) {
+              selectionMode.selectedIds.delete(id);
+            } else {
+              selectionMode.selectedIds.add(id);
+            }
+            updateSelectionBanner();
+            renderGrid();
+          } else {
+            openModal(id);
+          }
+        });
       });
     }
 
     function renderLeaderboard() {
       const list = document.getElementById("lbList");
-      let items = [...state.candidates];
+      const view = state.snapshotView;
 
+      if (view === "SNAP_TOP15" || view === "SNAP_TOP5") {
+        const stageKey = view === "SNAP_TOP15" ? "TOP15" : "TOP5";
+        const snap = state.snapshots[stageKey];
+        if (!snap) {
+          list.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);padding:12px;">Aucun instantané enregistré pour ${stageKey === "TOP15" ? "le Top 15" : "le Top 5"} pour l'instant.</div>`;
+          return;
+        }
+
+        let entries = [...snap.entries];
+        if (state.lbFilter === "ACTIVE_ONLY") {
+          entries = entries.filter((e) => e.qualified);
+        } else if (state.lbFilter === "TOP15") {
+          entries = entries.filter((e) => e.qualified || e.statusAfter === "TOP15" || e.statusAfter === "TOP5");
+        } else if (state.lbFilter === "TOP5") {
+          entries = entries.filter((e) => e.statusAfter === "TOP5");
+        }
+
+        entries.sort((a, b) => a.rank - b.rank);
+
+        list.innerHTML = entries
+          .map((e, idx) => `
+            <button type="button" class="lb-item ${e.qualified ? "" : "eliminated"}" data-id="${e.id}">
+              <span class="lb-rank">${idx + 1}</span>
+              <div>
+                <div class="lb-name">${escapeHtml(e.region)}</div>
+                <div class="lb-sub">Rang étape #${e.rank} • ${e.qualified ? "Retenue à cette étape" : "Non retenue"}</div>
+              </div>
+              <span class="lb-score">${e.avg !== null ? e.avg.toFixed(1) : "—"}</span>
+            </button>
+          `)
+          .join("");
+
+        list.querySelectorAll(".lb-item").forEach((btn) => {
+          btn.addEventListener("click", () => openModal(Number(btn.dataset.id)));
+        });
+        return;
+      }
+
+      // Vue LIVE
+      let items = [...state.candidates];
       if (state.lbFilter === "ACTIVE_ONLY") {
         items = items.filter((c) => c.status !== "OUT");
+      } else if (state.lbFilter === "TOP15") {
+        items = items.filter((c) => c.status === "TOP15" || c.status === "TOP5");
       } else if (state.lbFilter === "TOP5") {
         items = items.filter((c) => c.status === "TOP5");
       }
@@ -995,14 +1389,120 @@
       });
     }
 
+    function renderBilan() {
+      const container = document.getElementById("bilanContent");
+      const rankMap = computeLiveRanks();
+      const myTop15Ids = new Set(
+        state.candidates
+          .filter((c) => computeAverage(c) !== null)
+          .sort((a, b) => rankMap[a.id] - rankMap[b.id])
+          .slice(0, 15)
+          .map((c) => c.id)
+      );
+
+      let html = "";
+
+      // Bilan Top 15
+      const snap15 = state.snapshots.TOP15;
+      if (!snap15) {
+        html += `
+          <div class="bilan-card">
+            <h3>Étape Top 15</h3>
+            <div style="font-size:0.78rem;color:var(--muted);">En attente de validation du Top 15.</div>
+          </div>
+        `;
+      } else {
+        const officialSet = new Set(snap15.qualifiedIds);
+        const matchCount = [...myTop15Ids].filter((id) => officialSet.has(id)).length;
+        const officialNotInMyTop15 = state.candidates.filter(
+          (c) => officialSet.has(c.id) && !myTop15Ids.has(c.id)
+        );
+        const myTop15Eliminated = state.candidates.filter(
+          (c) => myTop15Ids.has(c.id) && !officialSet.has(c.id)
+        );
+
+        html += `
+          <div class="bilan-card">
+            <h3>Étape Top 15 (validé à ${snap15.timestamp})</h3>
+            <div class="bilan-metric">${matchCount} / ${officialSet.size} de ton Top 15 retenues</div>
+            <div class="bilan-list">
+              ${
+                myTop15Eliminated.length
+                  ? myTop15Eliminated
+                      .map((c) => `<div class="bilan-row-miss">Sorties de ton Top 15 : ${escapeHtml(c.region)} (ton rang #${rankMap[c.id]}, ${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`)
+                      .join("")
+                  : `<div class="bilan-row-ok">Aucune candidate de ton Top 15 éliminée à ce stade.</div>`
+              }
+              ${
+                officialNotInMyTop15.length
+                  ? officialNotInMyTop15
+                      .map((c) => `<div style="margin-top:2px;">Repêchées hors ton Top 15 : ${escapeHtml(c.region)} (ton rang #${rankMap[c.id]})</div>`)
+                      .join("")
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      // Bilan Top 5
+      const snap5 = state.snapshots.TOP5;
+      if (!snap5) {
+        html += `
+          <div class="bilan-card">
+            <h3>Étape Top 5</h3>
+            <div style="font-size:0.78rem;color:var(--muted);">En attente de validation du Top 5.</div>
+          </div>
+        `;
+      } else {
+        const myTop5Ids = new Set(
+          state.candidates
+            .filter((c) => computeAverage(c) !== null)
+            .sort((a, b) => rankMap[a.id] - rankMap[b.id])
+            .slice(0, 5)
+            .map((c) => c.id)
+        );
+        const official5Set = new Set(snap5.qualifiedIds);
+        const match5 = [...myTop5Ids].filter((id) => official5Set.has(id)).length;
+
+        html += `
+          <div class="bilan-card">
+            <h3>Étape Top 5 (validé à ${snap5.timestamp})</h3>
+            <div class="bilan-metric">${match5} / ${official5Set.size} de ton Top 5 retenues</div>
+            <div class="bilan-list">
+              ${state.candidates
+                .filter((c) => official5Set.has(c.id))
+                .map((c) => {
+                  const inMine = myTop5Ids.has(c.id);
+                  return `<div class="${inMine ? "bilan-row-ok" : "bilan-row-miss"}">${escapeHtml(c.region)} — ton rang #${rankMap[c.id]} (${computeAverage(c)?.toFixed(1) ?? "—"}/10)</div>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
     function renderAll() {
       document.getElementById("phaseSelect").value = state.phase;
+      document.getElementById("snapshotSelect").value = state.snapshotView;
+
+      document.querySelectorAll(".main-tabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.rightTab);
+      });
+      document.getElementById("rankingTab").style.display = state.rightTab === "RANKING" ? "block" : "none";
+      document.getElementById("bilanTab").style.display = state.rightTab === "BILAN" ? "block" : "none";
+
       document.querySelectorAll("#lbFilters .chip").forEach((chip) => {
         chip.classList.toggle("active", chip.dataset.filter === state.lbFilter);
       });
+
       renderStats();
       renderGrid();
       renderLeaderboard();
+      renderBilan();
     }
 
     function openModal(id) {
@@ -1010,8 +1510,10 @@
       if (!c) return;
       activeCandidateId = id;
 
+      const rankMap = computeLiveRanks();
       document.getElementById("modalTitle").textContent = `#${c.number} — ${c.region}`;
-      document.getElementById("modalSubtitle").textContent = c.name ? `Candidate : ${c.name}` : "Cliquez sur les curseurs pour noter sur 10";
+      document.getElementById("modalSubtitle").textContent =
+        `Rang actuel : #${rankMap[c.id]}${c.name ? ` • ${c.name}` : ""}`;
 
       const avg = computeAverage(c);
       document.getElementById("modalAvg").textContent = avg !== null ? `${avg.toFixed(1)} / 10` : "— / 10";
@@ -1072,7 +1574,7 @@
         </div>
 
         <div>
-          <label class="field-label">Statut dans la soirée</label>
+          <label class="field-label">Statut individuel</label>
           <div class="status-bar">
             ${["ACTIVE", "TOP15", "TOP5", "OUT"]
               .map((stKey) => {
@@ -1085,11 +1587,6 @@
         </div>
 
         ${groupsHtml}
-
-        <div class="pillar-box">
-          <h3 class="pillar-title">Note rapide (observation à chaud)</h3>
-          <textarea id="editNotes" placeholder="Ex. : très à l'aise en talons, sourire un peu crispé au final...">${escapeHtml(c.notes || "")}</textarea>
-        </div>
       `;
 
       bindModalEvents(c);
@@ -1101,21 +1598,19 @@
         c.region = e.target.value.trim() || `Région ${c.number}`;
         document.getElementById("modalTitle").textContent = `#${c.number} — ${c.region}`;
         saveState();
-        renderGrid();
-        renderLeaderboard();
+        renderAll();
       });
 
       document.getElementById("editName").addEventListener("input", (e) => {
         c.name = e.target.value;
-        document.getElementById("modalSubtitle").textContent = c.name ? `Candidate : ${c.name}` : "Cliquez sur les curseurs pour noter sur 10";
         saveState();
-        renderGrid();
-        renderLeaderboard();
+        renderAll();
       });
 
       document.querySelectorAll(".status-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           c.status = btn.dataset.status;
+          if (c.status !== "OUT") c.eliminatedAtStage = null;
           saveState();
           renderAll();
           openModal(c.id);
@@ -1131,9 +1626,7 @@
           const newAvg = computeAverage(c);
           document.getElementById("modalAvg").textContent = newAvg !== null ? `${newAvg.toFixed(1)} / 10` : "— / 10";
           saveState();
-          renderStats();
-          renderGrid();
-          renderLeaderboard();
+          renderAll();
         });
       });
 
@@ -1145,11 +1638,6 @@
           renderAll();
           openModal(c.id);
         });
-      });
-
-      document.getElementById("editNotes").addEventListener("input", (e) => {
-        c.notes = e.target.value;
-        saveState();
       });
     }
 
@@ -1178,11 +1666,31 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    // Topbar & Leaderboard listeners
+    // Listeners
+    document.getElementById("startTop15Btn").addEventListener("click", () => startSelection("TOP15", 15));
+    document.getElementById("startTop5Btn").addEventListener("click", () => startSelection("TOP5", 5));
+    document.getElementById("cancelSelectionBtn").addEventListener("click", cancelSelection);
+    document.getElementById("confirmSelectionBtn").addEventListener("click", confirmSelection);
+    document.getElementById("revertStageBtn").addEventListener("click", revertLastStage);
+
     document.getElementById("phaseSelect").addEventListener("change", (e) => {
       state.phase = e.target.value;
       saveState();
       if (activeCandidateId !== null) openModal(activeCandidateId);
+    });
+
+    document.getElementById("snapshotSelect").addEventListener("change", (e) => {
+      state.snapshotView = e.target.value;
+      saveState();
+      renderLeaderboard();
+    });
+
+    document.querySelectorAll(".main-tabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.rightTab = btn.dataset.tab;
+        saveState();
+        renderAll();
+      });
     });
 
     document.querySelectorAll("#lbFilters .chip").forEach((chip) => {
@@ -1202,10 +1710,12 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeCandidateId !== null) closeModal();
+      if (e.key === "Escape") {
+        if (activeCandidateId !== null) closeModal();
+        else if (selectionMode.active) cancelSelection();
+      }
     });
 
-    // Export / Import / Reset
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1232,11 +1742,15 @@
           state = {
             phase: imported.phase || "ALL",
             lbFilter: imported.lbFilter || "ALL",
+            snapshotView: imported.snapshotView || "LIVE",
+            rightTab: imported.rightTab || "RANKING",
+            stageReached: imported.stageReached || "INIT",
+            snapshots: imported.snapshots || { TOP15: null, TOP5: null },
             candidates: imported.candidates
           };
           saveState();
           renderAll();
-          showToast("Données importées avec succès");
+          showToast("Données importées");
         } catch (err) {
           showToast("Fichier JSON non valide");
         }
@@ -1246,11 +1760,11 @@
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("Effacer toutes les notes, statuts et remarques enregistrés ?")) return;
+      if (!confirm("Effacer toutes les notes, étapes et classements enregistrés ?")) return;
       state = createInitialState();
       saveState();
       renderAll();
-      showToast("Grille réinitialisée");
+      showToast("Réinitialisation effectuée");
     });
 
     renderAll();
