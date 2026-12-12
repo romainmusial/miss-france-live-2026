@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Miss France — Calendrier & Notation Live</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --surface: #141926;
+      --surface-2: #1c2334;
+      --surface-3: #252e44;
+      --text: #f3f5fa;
+      --muted: #9aa4bc;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #e5b85c;
+      --accent-soft: rgba(229, 184, 92, 0.16);
+      --success: #34c785;
+      --danger: #ef5366;
+      --info: #5ca4ff;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #182033 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(12, 15, 23, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #b88228);
+      color: #111;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, button, input[type="text"], textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    select, .btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    select:focus, button:focus-visible, input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .btn:hover, select:hover {
+      background: var(--surface-3);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #12151e;
+      border-color: transparent;
+    }
+
+    .btn-accent:hover {
+      background: #efc672;
+    }
+
+    .btn-danger-soft {
+      background: rgba(239, 83, 102, 0.14);
+      border-color: rgba(239, 83, 102, 0.35);
+      color: #ff9aa7;
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(239, 83, 102, 0.24);
+    }
+
+    .btn-success-soft {
+      background: rgba(52, 199, 133, 0.14);
+      border-color: rgba(52, 199, 133, 0.35);
+      color: #7ee8b8;
+    }
+
+    /* Main Layout */
+    .main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill strong {
+      color: var(--text);
+    }
+
+    /* Advent Calendar Grid */
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .advent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    .door-card {
+      position: relative;
+      background: linear-gradient(165deg, var(--surface-2), #151b2a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 108px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .door-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 184, 92, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .door-card.rated {
+      border-color: rgba(229, 184, 92, 0.35);
+    }
+
+    .door-card.eliminated {
+      opacity: 0.48;
+      background: #10141e;
+      border-style: dashed;
+    }
+
+    .door-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .door-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .door-status {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .status-active {
+      background: rgba(52, 199, 133, 0.14);
+      color: #7ee8b8;
+    }
+
+    .status-top15 {
+      background: rgba(92, 164, 255, 0.16);
+      color: #9ec8ff;
+    }
+
+    .status-top5 {
+      background: rgba(229, 184, 92, 0.22);
+      color: #f6cf7e;
+    }
+
+    .status-out {
+      background: rgba(239, 83, 102, 0.16);
+      color: #ff9aa7;
+    }
+
+    .door-region {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .door-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .door-score {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .door-score.empty {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Leaderboard */
+    .lb-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 72dvh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .lb-item {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .lb-item:hover {
+      border-color: rgba(229, 184, 92, 0.45);
+    }
+
+    .lb-item.eliminated {
+      opacity: 0.5;
+    }
+
+    .lb-rank {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .lb-item:nth-child(1) .lb-rank { color: #ffd166; }
+    .lb-item:nth-child(2) .lb-rank { color: #cbd5e1; }
+    .lb-item:nth-child(3) .lb-rank { color: #d98a52; }
+
+    .lb-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .lb-score {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 7, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .modal-head .avg-badge {
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .identity-edit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .identity-edit {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.86rem;
+    }
+
+    textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-btn {
+      flex: 1 1 120px;
+      height: 36px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-btn.active-status {
+      color: #111520;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .status-btn.active-out {
+      color: #fff;
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .pillar-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .pillar-title {
+      margin: 0 0 10px 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .crit-row {
+      padding: 9px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .crit-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .crit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .crit-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .crit-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .crit-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .mini-clear {
+      height: 28px;
+      padding: 0 8px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f293d;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MF</div>
+        <div>
+          <h1>Calendrier & Notation Jury</h1>
+          <p>Sauvegarde auto active • Barème critique /10</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <select id="phaseSelect" title="Étape de la soirée">
+          <option value="ALL">Phase : Soirée complète (tous critères)</option>
+          <option value="P1">Phase 1 : Portraits & Premiers passages</option>
+          <option value="P2">Phase 2 : Tableaux Maillot / Robes</option>
+          <option value="TOP15">Phase 3 : Discours Top 15</option>
+          <option value="TOP5">Phase 4 : Questions & Final Top 5</option>
+        </select>
+
+        <button class="btn" id="exportBtn" type="button">Exporter JSON</button>
+        <button class="btn" id="importBtn" type="button">Importer</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+        <button class="btn btn-danger-soft" id="resetBtn" type="button">Réinitialiser</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Cases des candidates (31)</h2>
+        <div class="stats-strip" id="statsStrip"></div>
+      </div>
+      <div class="advent-grid" id="adventGrid"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Classement personnel</h2>
+        <span style="font-size:0.75rem;color:var(--muted);">Moyenne /10</span>
+      </div>
+
+      <div class="lb-filters" id="lbFilters">
+        <button class="chip active" data-filter="ALL" type="button">Toutes (31)</button>
+        <button class="chip" data-filter="ACTIVE_ONLY" type="button">En lice</button>
+        <button class="chip" data-filter="TOP5" type="button">Top 5</button>
+      </div>
+
+      <div class="lb-list" id="lbList"></div>
+    </aside>
+  </main>
+
+  <!-- Modale de notation -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Candidate</h2>
+          <div id="modalSubtitle" style="font-size:0.78rem;color:var(--muted);"></div>
+        </div>
+        <div class="avg-badge" id="modalAvg">— / 10</div>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-foot">
+        <button class="btn" id="prevCandBtn" type="button">← Préc.</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="nextCandBtn" type="button">Suiv. →</button>
+          <button class="btn btn-accent" id="closeModalBtn" type="button">Valider</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "miss_france_jury_v1_2026";
+
+    const DEFAULT_REGIONS = [
+      "Alsace", "Aquitaine", "Auvergne", "Bourgogne", "Bretagne",
+      "Centre-Val de Loire", "Champagne-Ardenne", "Corse", "Côte d'Azur",
+      "Franche-Comté", "Guadeloupe", "Guyane", "Île-de-France",
+      "Languedoc", "Limousin", "Lorraine", "Martinique", "Mayotte",
+      "Midi-Pyrénées", "Nord-Pas-de-Calais", "Normandie",
+      "Nouvelle-Calédonie", "Pays de la Loire", "Picardie", "Poitou-Charentes",
+      "Provence", "Réunion", "Rhône-Alpes", "Roussillon",
+      "Saint-Martin / Saint-Barthélemy", "Tahiti"
+    ];
+
+    const CRITERIA_GROUPS = [
+      {
+        id: "physique",
+        title: "1. Physique & Photogénie (Caméra / Podium)",
+        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
+        items: [
+          {
+            id: "allure",
+            label: "Harmonie & Allure générale",
+            hint: "Proportions, maintien corporel, rendu plan large vs gros plan à l'écran."
+          },
+          {
+            id: "soin_tenue",
+            label: "Soin & Mise en valeur",
+            hint: "Coiffure, maquillage, capacité à porter une tenue imposée sans se faire écraser."
+          }
+        ]
+      },
+      {
+        id: "prestance",
+        title: "2. Prestance & Technique scénique",
+        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
+        items: [
+          {
+            id: "demarche",
+            label: "Démarche & Placement",
+            hint: "Fluidité du pas, talons, arrêts face caméra, regard (sanction si air perdu ou crispé)."
+          },
+          {
+            id: "regularite",
+            label: "Gestion du stress & Régularité",
+            hint: "Constance d'énergie entre ouverture, maillot de bain et robe de soirée."
+          }
+        ]
+      },
+      {
+        id: "aura",
+        title: "3. Aura & Personnalité",
+        phases: ["ALL", "P1", "P2", "TOP15", "TOP5"],
+        items: [
+          {
+            id: "magnetisme",
+            label: "Magnétisme & Présence",
+            hint: "Capacité à ressortir naturellement dans un groupe de 31 sans surjouer."
+          },
+          {
+            id: "authenticite",
+            label: "Authenticité",
+            hint: "Naturel de l'attitude ; sévérité si sourire figé ou posture trop formatée."
+          }
+        ]
+      },
+      {
+        id: "phases_finales",
+        title: "4. Épreuves parlées (Top 15 & Top 5)",
+        phases: ["ALL", "TOP15", "TOP5"],
+        items: [
+          {
+            id: "eloquence_top15",
+            label: "Discours & Éloquence (Top 15)",
+            hint: "Clarté de diction, rythme, fond du propos (pénaliser récitation mécanique ou hésitations)."
+          },
+          {
+            id: "repartie_top5",
+            label: "Répartie & Stature d'ambassadrice (Top 5)",
+            hint: "Pertinence face à la question du jury, sang-froid et crédibilité sur un an."
+          }
+        ]
+      }
+    ];
+
+    const STATUS_LABELS = {
+      ACTIVE: { text: "En lice", cls: "status-active" },
+      TOP15: { text: "Top 15", cls: "status-top15" },
+      TOP5: { text: "Top 5", cls: "status-top5" },
+      OUT: { text: "Éliminée", cls: "status-out" }
+    };
+
+    function createInitialState() {
+      return {
+        phase: "ALL",
+        lbFilter: "ALL",
+        candidates: DEFAULT_REGIONS.map((region, idx) => ({
+          id: idx + 1,
+          number: idx + 1,
+          region,
+          name: "",
+          status: "ACTIVE",
+          notes: "",
+          scores: {}
+        }))
+      };
+    }
+
+    let state = loadState();
+    let activeCandidateId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.candidates) || parsed.candidates.length === 0) {
+          return createInitialState();
+        }
+        return {
+          phase: parsed.phase || "ALL",
+          lbFilter: parsed.lbFilter || "ALL",
+          candidates: parsed.candidates
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Avertissement : stockage local plein ou indisponible");
+      }
+    }
+
+    function computeAverage(candidate) {
+      const vals = Object.values(candidate.scores || {}).filter(
+        (v) => typeof v === "number" && !Number.isNaN(v)
+      );
+      if (!vals.length) return null;
+      const sum = vals.reduce((acc, n) => acc + n, 0);
+      return Math.round((sum / vals.length) * 10) / 10;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function renderStats() {
+      const total = state.candidates.length;
+      const rated = state.candidates.filter((c) => computeAverage(c) !== null).length;
+      const eliminated = state.candidates.filter((c) => c.status === "OUT").length;
+      const inPlay = total - eliminated;
+
+      document.getElementById("statsStrip").innerHTML = `
+        <span class="pill">En lice : <strong>${inPlay}/${total}</strong></span>
+        <span class="pill">Notées : <strong>${rated}/${total}</strong></span>
+        <span class="pill">Éliminées : <strong>${eliminated}</strong></span>
+      `;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("adventGrid");
+      grid.innerHTML = state.candidates
+        .map((c) => {
+          const avg = computeAverage(c);
+          const st = STATUS_LABELS[c.status] || STATUS_LABELS.ACTIVE;
+          const isOut = c.status === "OUT";
+          return `
+            <button
+              type="button"
+              class="door-card ${avg !== null ? "rated" : ""} ${isOut ? "eliminated" : ""}"
+              data-id="${c.id}"
+            >
+              <div>
+                <div class="door-top">
+                  <span class="door-num">#${String(c.number).padStart(2, "0")}</span>
+                  <span class="door-status ${st.cls}">${st.text}</span>
+                </div>
+                <div class="door-region">${escapeHtml(c.region)}</div>
+                ${c.name ? `<div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">${escapeHtml(c.name)}</div>` : ""}
+              </div>
+              <div class="door-footer">
+                <span>${Object.keys(c.scores || {}).filter((k) => c.scores[k] != null).length} crit.</span>
+                <span class="door-score ${avg === null ? "empty" : ""}">${avg !== null ? `${avg.toFixed(1)}/10` : "—"}</span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".door-card").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(Number(btn.dataset.id)));
+      });
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById("lbList");
+      let items = [...state.candidates];
+
+      if (state.lbFilter === "ACTIVE_ONLY") {
+        items = items.filter((c) => c.status !== "OUT");
+      } else if (state.lbFilter === "TOP5") {
+        items = items.filter((c) => c.status === "TOP5");
+      }
+
+      items.sort((a, b) => {
+        const aOut = a.status === "OUT" ? 1 : 0;
+        const bOut = b.status === "OUT" ? 1 : 0;
+        if (aOut !== bOut) return aOut - bOut;
+
+        const avgA = computeAverage(a);
+        const avgB = computeAverage(b);
+        if (avgA === null && avgB === null) return a.number - b.number;
+        if (avgA === null) return 1;
+        if (avgB === null) return -1;
+        if (avgB !== avgA) return avgB - avgA;
+        return a.number - b.number;
+      });
+
+      if (!items.length) {
+        list.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);padding:12px;">Aucune candidate dans ce filtre.</div>`;
+        return;
+      }
+
+      list.innerHTML = items
+        .map((c, idx) => {
+          const avg = computeAverage(c);
+          const st = STATUS_LABELS[c.status] || STATUS_LABELS.ACTIVE;
+          return `
+            <button type="button" class="lb-item ${c.status === "OUT" ? "eliminated" : ""}" data-id="${c.id}">
+              <span class="lb-rank">${idx + 1}</span>
+              <div>
+                <div class="lb-name">${escapeHtml(c.region)}</div>
+                <div class="lb-sub">#${c.number} • ${st.text}${c.name ? ` • ${escapeHtml(c.name)}` : ""}</div>
+              </div>
+              <span class="lb-score">${avg !== null ? avg.toFixed(1) : "—"}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll(".lb-item").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(Number(btn.dataset.id)));
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("phaseSelect").value = state.phase;
+      document.querySelectorAll("#lbFilters .chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.filter === state.lbFilter);
+      });
+      renderStats();
+      renderGrid();
+      renderLeaderboard();
+    }
+
+    function openModal(id) {
+      const c = state.candidates.find((item) => item.id === id);
+      if (!c) return;
+      activeCandidateId = id;
+
+      document.getElementById("modalTitle").textContent = `#${c.number} — ${c.region}`;
+      document.getElementById("modalSubtitle").textContent = c.name ? `Candidate : ${c.name}` : "Cliquez sur les curseurs pour noter sur 10";
+
+      const avg = computeAverage(c);
+      document.getElementById("modalAvg").textContent = avg !== null ? `${avg.toFixed(1)} / 10` : "— / 10";
+
+      const visibleGroups = CRITERIA_GROUPS.filter((g) => g.phases.includes(state.phase));
+
+      const groupsHtml = visibleGroups
+        .map((group) => {
+          const rows = group.items
+            .map((item) => {
+              const rawVal = c.scores[item.id];
+              const hasVal = typeof rawVal === "number" && !Number.isNaN(rawVal);
+              const displayVal = hasVal ? rawVal.toFixed(1) : "—";
+              const sliderVal = hasVal ? rawVal : 5;
+              return `
+                <div class="crit-row">
+                  <div class="crit-top">
+                    <span class="crit-name">${escapeHtml(item.label)}</span>
+                    <span class="crit-val" id="val_${item.id}">${displayVal} / 10</span>
+                  </div>
+                  <div class="crit-hint">${escapeHtml(item.hint)}</div>
+                  <div class="slider-wrap">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      step="0.5"
+                      value="${sliderVal}"
+                      data-crit="${item.id}"
+                      aria-label="${escapeHtml(item.label)}"
+                    />
+                    <button type="button" class="mini-clear" data-clear="${item.id}" title="Effacer cette note">Effacer</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="pillar-box">
+              <h3 class="pillar-title">${escapeHtml(group.title)}</h3>
+              ${rows}
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="identity-edit">
+          <div>
+            <label class="field-label" for="editRegion">Région</label>
+            <input type="text" id="editRegion" value="${escapeAttr(c.region)}" />
+          </div>
+          <div>
+            <label class="field-label" for="editName">Prénom / Nom (optionnel)</label>
+            <input type="text" id="editName" placeholder="Ex. : Camille..." value="${escapeAttr(c.name || "")}" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Statut dans la soirée</label>
+          <div class="status-bar">
+            ${["ACTIVE", "TOP15", "TOP5", "OUT"]
+              .map((stKey) => {
+                const isSelected = c.status === stKey;
+                const extraCls = isSelected ? (stKey === "OUT" ? "active-out" : "active-status") : "";
+                return `<button type="button" class="status-btn ${extraCls}" data-status="${stKey}">${STATUS_LABELS[stKey].text}</button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        ${groupsHtml}
+
+        <div class="pillar-box">
+          <h3 class="pillar-title">Note rapide (observation à chaud)</h3>
+          <textarea id="editNotes" placeholder="Ex. : très à l'aise en talons, sourire un peu crispé au final...">${escapeHtml(c.notes || "")}</textarea>
+        </div>
+      `;
+
+      bindModalEvents(c);
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function bindModalEvents(c) {
+      document.getElementById("editRegion").addEventListener("input", (e) => {
+        c.region = e.target.value.trim() || `Région ${c.number}`;
+        document.getElementById("modalTitle").textContent = `#${c.number} — ${c.region}`;
+        saveState();
+        renderGrid();
+        renderLeaderboard();
+      });
+
+      document.getElementById("editName").addEventListener("input", (e) => {
+        c.name = e.target.value;
+        document.getElementById("modalSubtitle").textContent = c.name ? `Candidate : ${c.name}` : "Cliquez sur les curseurs pour noter sur 10";
+        saveState();
+        renderGrid();
+        renderLeaderboard();
+      });
+
+      document.querySelectorAll(".status-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.status = btn.dataset.status;
+          saveState();
+          renderAll();
+          openModal(c.id);
+        });
+      });
+
+      document.querySelectorAll('input[type="range"][data-crit]').forEach((slider) => {
+        const critId = slider.dataset.crit;
+        slider.addEventListener("input", (e) => {
+          const num = parseFloat(e.target.value);
+          c.scores[critId] = num;
+          document.getElementById(`val_${critId}`).textContent = `${num.toFixed(1)} / 10`;
+          const newAvg = computeAverage(c);
+          document.getElementById("modalAvg").textContent = newAvg !== null ? `${newAvg.toFixed(1)} / 10` : "— / 10";
+          saveState();
+          renderStats();
+          renderGrid();
+          renderLeaderboard();
+        });
+      });
+
+      document.querySelectorAll(".mini-clear[data-clear]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const critId = btn.dataset.clear;
+          delete c.scores[critId];
+          saveState();
+          renderAll();
+          openModal(c.id);
+        });
+      });
+
+      document.getElementById("editNotes").addEventListener("input", (e) => {
+        c.notes = e.target.value;
+        saveState();
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      activeCandidateId = null;
+    }
+
+    function stepCandidate(delta) {
+      if (activeCandidateId === null) return;
+      const idx = state.candidates.findIndex((c) => c.id === activeCandidateId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + state.candidates.length) % state.candidates.length;
+      openModal(state.candidates[nextIdx].id);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // Topbar & Leaderboard listeners
+    document.getElementById("phaseSelect").addEventListener("change", (e) => {
+      state.phase = e.target.value;
+      saveState();
+      if (activeCandidateId !== null) openModal(activeCandidateId);
+    });
+
+    document.querySelectorAll("#lbFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.lbFilter = chip.dataset.filter;
+        saveState();
+        renderLeaderboard();
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("prevCandBtn").addEventListener("click", () => stepCandidate(-1));
+    document.getElementById("nextCandBtn").addEventListener("click", () => stepCandidate(1));
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeCandidateId !== null) closeModal();
+    });
+
+    // Export / Import / Reset
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `miss-france-notes-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON exportée");
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported.candidates)) throw new Error("Format invalide");
+          state = {
+            phase: imported.phase || "ALL",
+            lbFilter: imported.lbFilter || "ALL",
+            candidates: imported.candidates
+          };
+          saveState();
+          renderAll();
+          showToast("Données importées avec succès");
+        } catch (err) {
+          showToast("Fichier JSON non valide");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Effacer toutes les notes, statuts et remarques enregistrés ?")) return;
+      state = createInitialState();
+      saveState();
+      renderAll();
+      showToast("Grille réinitialisée");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
